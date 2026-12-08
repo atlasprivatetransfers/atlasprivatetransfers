@@ -2,10 +2,10 @@ const contact = window.TRANSPORTS_ATLAS_CONTACT || {};
 const form = document.querySelector(".contact-form");
 const note = document.querySelector(".form-note");
 
-const phoneDisplay = contact.phoneDisplay || "07 00 00 00 00";
-const phoneHref = contact.phoneHref || "+33000000000";
-const email = contact.email || "contact@transports-atlas.fr";
-const whatsappNumber = contact.whatsappNumber || "33000000000";
+const phoneDisplay = contact.phoneDisplay || "+41 78 258 74 34";
+const phoneHref = contact.phoneHref || "+41782587434";
+const email = contact.email || "gvadestination@atlasprivatetransfers.com";
+const whatsappNumber = contact.whatsappNumber || "41782587434";
 const whatsappMessage = contact.whatsappMessage || "Hello Atlas Private, I would like to book a journey.";
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
@@ -29,11 +29,44 @@ document.querySelectorAll(".js-whatsapp-link").forEach((link) => {
   link.href = whatsappUrl;
 });
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  note.textContent = "Request received. Atlas Private will get back to you shortly.";
-  form.reset();
-});
+if (form && note) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton.textContent;
+    const body = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+      body.append(key, String(value));
+    });
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    note.textContent = "Sending your request...";
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString()
+      });
+
+      if (!response.ok) {
+        throw new Error(`Form submission failed with status ${response.status}`);
+      }
+
+      form.reset();
+      note.textContent = "Request sent successfully. Atlas Private will get back to you shortly.";
+    } catch (error) {
+      note.textContent = "The request could not be sent. Please contact us by WhatsApp or phone.";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = originalButtonText;
+    }
+  });
+}
 
 const revealObserver = new IntersectionObserver(
   (entries) => {

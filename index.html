@@ -170,21 +170,25 @@
             <a class="js-email-link js-email-text" href="mailto:contact@transports-atlas.fr">contact@transports-atlas.fr</a>
           </div>
         </div>
-        <form class="contact-form reveal">
+        <form class="contact-form reveal" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="booking">
+          <p hidden>
+            <label>Do not fill this out: <input name="bot-field"></label>
+          </p>
           <label>
             Name
-            <input type="text" name="name" autocomplete="name" placeholder="Your name">
+            <input type="text" name="name" autocomplete="name" placeholder="Your name" required>
           </label>
           <label>
             Phone
-            <input type="tel" name="phone" autocomplete="tel" placeholder="Your number">
+    <input type="tel" name="phone" autocomplete="tel" placeholder="Your number" required>
           </label>
           <label>
             Request
-            <textarea name="message" rows="5" placeholder="Pick-up, destination, date, time, vehicle, passengers"></textarea>
+    <textarea name="message" rows="5" placeholder="Pick-up, destination, date, time, vehicle, passengers" required></textarea>
           </label>
           <button type="submit">Book now</button>
-          <p class="form-note" role="status">Fast response by phone, email or WhatsApp.</p>
+          <p class="form-note" role="status" aria-live="polite">Fast response by phone, email or WhatsApp.</p>
         </form>
       </section>
     </main>
