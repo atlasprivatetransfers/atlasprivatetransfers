@@ -4,7 +4,7 @@ const note = document.querySelector(".form-note");
 
 const phoneDisplay = contact.phoneDisplay || "+41 78 258 74 34";
 const phoneHref = contact.phoneHref || "+41782587434";
-const email = contact.email || "gvadestination@atlasprivatetransfers.com";
+const email = contact.email || "gva@atlasprivatetransfers.com";
 const whatsappNumber = contact.whatsappNumber || "41782587434";
 const whatsappMessage = contact.whatsappMessage || "Hello Atlas Private, I would like to book a journey.";
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
