@@ -30,27 +30,6 @@ document.querySelectorAll(".js-whatsapp-link").forEach((link) => {
 });
 
 if (form && note) {
-  const emailButton = form.querySelector("#email-request");
-  if (emailButton) {
-    emailButton.disabled = false;
-    emailButton.addEventListener("click", () => {
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const body = [
-        "Hello Atlas Private,",
-        "",
-        "I would like to request a journey.",
-        `Name: ${data.get("name")}`,
-        `Phone: ${data.get("phone")}`,
-        "",
-        String(data.get("message"))
-      ].join("\n").replace(/\r?\n/g, "\r\n");
-      const subject = encodeURIComponent("Atlas Private booking request");
-      note.textContent = "Press Send in your email app to send your request. If no draft opens, use Book now.";
-      window.location.href = `mailto:${email}?subject=${subject}&body=${encodeURIComponent(body)}`;
-    });
-  }
-
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -64,7 +43,6 @@ if (form && note) {
     });
 
     submitButton.disabled = true;
-    if (emailButton) emailButton.disabled = true;
     submitButton.textContent = "Sending...";
     note.textContent = "Sending your request...";
 
@@ -85,7 +63,6 @@ if (form && note) {
       note.textContent = "The request could not be sent. Please contact us by WhatsApp or phone.";
     } finally {
       submitButton.disabled = false;
-      if (emailButton) emailButton.disabled = false;
       submitButton.textContent = originalButtonText;
     }
   });
